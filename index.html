@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Betul Travels - Reliable local taxi, outstation cabs, tour packages, and corporate car rentals from Betul." />
+  <title>Betul Travels | Car Rental & Taxi Services</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Inline SVG Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2" />
+      <circle cx="6.5" cy="16.5" r="2.5" />
+      <circle cx="16.5" cy="16.5" r="2.5" />
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </symbol>
+    <symbol id="icon-snowflake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <line x1="2" x2="22" y1="12" y2="12" />
+      <line x1="12" x2="12" y1="2" y2="22" />
+      <path d="m20 16-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4" />
+    </symbol>
+    <symbol id="icon-luggage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect width="14" height="14" x="5" y="6" rx="2" />
+      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+      <path d="M10 10v6M14 10v6" />
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6" />
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <line x1="4" x2="20" y1="12" y2="12" />
+      <line x1="4" x2="20" y1="6" y2="6" />
+      <line x1="4" x2="20" y1="18" y2="18" />
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </symbol>
+  </svg>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Betul Travels Home">
+        <span class="brand-badge">
+          <svg class="icon">
+            <use href="#icon-car"></use>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Betul Travels</strong>
+          <small>Safe • Reliable • 24/7</small>
+        </span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mainNav">
+        <svg class="icon">
+          <use href="#icon-menu"></use>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#fleet">Our Cars</a>
+        <a href="#places">Places of Travel</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking>Book Now</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Trusted Travel Partner in Betul</span>
+          <h1>Comfortable Rides for Every Journey</h1>
+          <p>
+            From quick local taxis to family outstation trips, tour packages, and corporate travel—book well-maintained
+            cars with experienced drivers.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-booking>Book a Ride</button>
+            <a href="#fleet" class="btn btn-outline">Explore Fleet</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>24/7</strong><span>Service</span></div>
+            <div><strong>6+</strong><span>Car Options</span></div>
+            <div><strong>100%</strong><span>Safe Drivers</span></div>
+          </div>
+        </div>
+        <div class="hero-card hero-showcase">
+          <div class="showcase-badge">
+            <span class="pulse-dot"></span> Available 24/7 in Betul
+          </div>
+
+          <div class="car-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 140" class="hero-car-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Subtle Road -->
+              <line x1="16" y1="116" x2="304" y2="116" stroke="rgba(255,255,255,0.22)" stroke-width="3"
+                stroke-linecap="round" />
+              <line x1="40" y1="126" x2="105" y2="126" stroke="#f97316" stroke-width="3" stroke-linecap="round"
+                class="road-dash" />
+              <line x1="150" y1="126" x2="215" y2="126" stroke="#f97316" stroke-width="3" stroke-linecap="round"
+                class="road-dash" />
+              <line x1="255" y1="126" x2="285" y2="126" stroke="#f97316" stroke-width="3" stroke-linecap="round"
+                class="road-dash" />
+
+              <!-- Car Body -->
+              <path
+                d="M52 96V78c0-6 4-11 10-12l34-6 26-26c5-5 12-8 19-8h62c8 0 15 4 20 10l21 26 24 6c7 2 12 8 12 15v13c0 5-4 9-9 9h-18"
+                stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+                fill="rgba(255,255,255,0.08)" />
+              <line x1="106" y1="105" x2="216" y2="105" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Windows -->
+              <path d="M110 60l18-19c3-3 7-5 11-5h31v24h-60z" fill="rgba(249,115,22,0.28)" stroke="#ffffff"
+                stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M178 36h22c5 0 9 2 12 6l13 18h-47V36z" fill="rgba(249,115,22,0.28)" stroke="#ffffff"
+                stroke-width="3.5" stroke-linejoin="round" />
+
+              <!-- Headlight Glow -->
+              <circle cx="272" cy="79" r="5" fill="#f97316" />
+              <path d="M280 76l26-6v18l-26-6z" fill="rgba(249,115,22,0.25)" />
+
+              <!-- Wheels -->
+              <circle cx="88" cy="103" r="16" fill="#0f2342" stroke="#f97316" stroke-width="5" />
+              <circle cx="88" cy="103" r="5" fill="#ffffff" />
+              <circle cx="234" cy="103" r="16" fill="#0f2342" stroke="#f97316" stroke-width="5" />
+              <circle cx="234" cy="103" r="5" fill="#ffffff" />
+            </svg>
+          </div>
+
+          <div class="showcase-caption">
+            <strong>Your Ride, Ready Anytime</strong>
+            <span>Local Taxi • Outstation • Tour Packages</span>
+          </div>
+
+          <a href="https://www.instagram.com/betultravels_/" target="_blank" rel="noopener noreferrer"
+            class="insta-pill">
+            <svg class="icon">
+              <use href="#icon-instagram"></use>
+            </svg>
+            Follow @betultravels_ on Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What We Offer</span>
+          <h2>Our Travel Services</h2>
+          <p>Flexible booking options tailored for individuals, families, and businesses.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Local Taxi</h3>
+            <p>Quick city rides, station drops, hospital visits, and daily errands in Betul.</p>
+            <button type="button" class="text-btn" data-open-booking data-service="Local Taxi">Book Local →</button>
+          </article>
+          <article class="service-card">
+            <h3>Outstation</h3>
+            <p>One-way and round-trip intercity cabs to Bhopal, Indore, Nagpur, Itarsi & more.</p>
+            <button type="button" class="text-btn" data-open-booking data-service="Outstation">Book Outstation
+              →</button>
+          </article>
+          <article class="service-card">
+            <h3>Tour Package</h3>
+            <p>Custom family sightseeing tours to Pachmarhi, Chhindwara, Ujjain & hill stations.</p>
+            <button type="button" class="text-btn" data-open-booking data-service="Tour Package">Plan Tour →</button>
+          </article>
+          <article class="service-card">
+            <h3>Corporate</h3>
+            <p>Punctual executive travel and group transport for meetings and events.</p>
+            <button type="button" class="text-btn" data-open-booking data-service="Corporate">Book Corporate →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Cars (Horizontal Scroll) -->
+    <section id="fleet" class="section section-alt">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Our Fleet</span>
+            <h2>Choose Your Vehicle</h2>
+            <p class="muted">Swipe or scroll horizontally to browse all available cars.</p>
+          </div>
+          <div class="scroll-controls" aria-label="Scroll vehicle cards">
+            <button type="button" class="scroll-btn" id="fleetPrev" aria-label="Scroll left">
+              <svg class="icon">
+                <use href="#icon-chevron-left"></use>
+              </svg>
+            </button>
+            <button type="button" class="scroll-btn" id="fleetNext" aria-label="Scroll right">
+              <svg class="icon">
+                <use href="#icon-chevron-right"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="h-scroll" id="fleetTrack" tabindex="0" aria-label="Vehicle fleet carousel">
+          <!-- 1. Ertiga -->
+          <article class="car-card">
+            <div class="car-media">
+              <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80"
+                alt="Ertiga SUV car" loading="lazy" />
+              <span class="car-tag">MPV / SUV</span>
+            </div>
+            <div class="car-body">
+              <h3>Ertiga</h3>
+              <ul class="car-specs">
+                <li><svg class="icon">
+                    <use href="#icon-users"></use>
+                  </svg> 6+1 Seats</li>
+                <li><svg class="icon">
+                    <use href="#icon-snowflake"></use>
+                  </svg> AC</li>
+                <li><svg class="icon">
+                    <use href="#icon-luggage"></use>
+                  </svg> 3 Bags</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" data-open-booking data-vehicle="Ertiga">
+                Book Ertiga
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Dzire -->
+          <article class="car-card">
+            <div class="car-media">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
+                alt="Dzire sedan car" loading="lazy" />
+              <span class="car-tag">Sedan</span>
+            </div>
+            <div class="car-body">
+              <h3>Dzire</h3>
+              <ul class="car-specs">
+                <li><svg class="icon">
+                    <use href="#icon-users"></use>
+                  </svg> 4+1 Seats</li>
+                <li><svg class="icon">
+                    <use href="#icon-snowflake"></use>
+                  </svg> AC</li>
+                <li><svg class="icon">
+                    <use href="#icon-luggage"></use>
+                  </svg> 2 Bags</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" data-open-booking data-vehicle="Dzire">
+                Book Dzire
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. New Model Dzire -->
+          <article class="car-card">
+            <div class="car-media">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+                alt="New Model Dzire sedan" loading="lazy" />
+              <span class="car-tag">New Model</span>
+            </div>
+            <div class="car-body">
+              <h3>New Model Dzire</h3>
+              <ul class="car-specs">
+                <li><svg class="icon">
+                    <use href="#icon-users"></use>
+                  </svg> 4+1 Seats</li>
+                <li><svg class="icon">
+                    <use href="#icon-snowflake"></use>
+                  </svg> AC</li>
+                <li><svg class="icon">
+                    <use href="#icon-luggage"></use>
+                  </svg> 3 Bags</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" data-open-booking data-vehicle="New Model Dzire">
+                Book New Dzire
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. XUV700 -->
+          <article class="car-card">
+            <div class="car-media">
+              <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80"
+                alt="XUV700 premium SUV" loading="lazy" />
+              <span class="car-tag">Premium SUV</span>
+            </div>
+            <div class="car-body">
+              <h3>XUV700</h3>
+              <ul class="car-specs">
+                <li><svg class="icon">
+                    <use href="#icon-users"></use>
+                  </svg> 6+1 Seats</li>
+                <li><svg class="icon">
+                    <use href="#icon-snowflake"></use>
+                  </svg> Dual AC</li>
+                <li><svg class="icon">
+                    <use href="#icon-luggage"></use>
+                  </svg> 4 Bags</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" data-open-booking data-vehicle="XUV700">
+                Book XUV700
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Bolero -->
+          <article class="car-card">
+            <div class="car-media">
+              <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80"
+                alt="Bolero rugged SUV" loading="lazy" />
+              <span class="car-tag">Rugged SUV</span>
+            </div>
+            <div class="car-body">
+              <h3>Bolero</h3>
+              <ul class="car-specs">
+                <li><svg class="icon">
+                    <use href="#icon-users"></use>
+                  </svg> 7+1 Seats</li>
+                <li><svg class="icon">
+                    <use href="#icon-snowflake"></use>
+                  </svg> AC</li>
+                <li><svg class="icon">
+                    <use href="#icon-luggage"></use>
+                  </svg> 4 Bags</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" data-open-booking data-vehicle="Bolero">
+                Book Bolero
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Traveller Mini Bus -->
+          <article class="car-card">
+            <div class="car-media">
+              <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80"
+                alt="Traveller Mini Bus for group travel" loading="lazy" />
+              <span class="car-tag">Mini Bus</span>
+            </div>
+            <div class="car-body">
+              <h3>Traveller Mini Bus</h3>
+              <ul class="car-specs">
+                <li><svg class="icon">
+                    <use href="#icon-users"></use>
+                  </svg> 12–17 Seats</li>
+                <li><svg class="icon">
+                    <use href="#icon-snowflake"></use>
+                  </svg> AC</li>
+                <li><svg class="icon">
+                    <use href="#icon-luggage"></use>
+                  </svg> Extra Space</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" data-open-booking
+                data-vehicle="Traveller Mini Bus">
+                Book Mini Bus
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Places of Travel -->
+    <section id="places" class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Popular Routes</span>
+            <h2>Places of Travel</h2>
+            <p class="muted">Explore top destinations people travel to with Betul Travels.</p>
+          </div>
+          <div class="scroll-controls" aria-label="Scroll travel destinations">
+            <button type="button" class="scroll-btn" id="placesPrev" aria-label="Scroll left">
+              <svg class="icon">
+                <use href="#icon-chevron-left"></use>
+              </svg>
+            </button>
+            <button type="button" class="scroll-btn" id="placesNext" aria-label="Scroll right">
+              <svg class="icon">
+                <use href="#icon-chevron-right"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="h-scroll" id="placesTrack" tabindex="0" aria-label="Places of travel carousel">
+          <article class="place-card">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+              alt="Pachmarhi hills and waterfall" loading="lazy" />
+            <div class="place-overlay">
+              <h3>Pachmarhi</h3>
+              <p>Hill Station • Scenic Waterfalls</p>
+            </div>
+          </article>
+          <article class="place-card">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80"
+              alt="Bhopal lake and heritage" loading="lazy" />
+            <div class="place-overlay">
+              <h3>Bhopal</h3>
+              <p>City of Lakes • Outstation</p>
+            </div>
+          </article>
+          <article class="place-card">
+            <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80"
+              alt="Ujjain Mahakal temple" loading="lazy" />
+            <div class="place-overlay">
+              <h3>Ujjain</h3>
+              <p>Mahakaleshwar Tour</p>
+            </div>
+          </article>
+          <article class="place-card">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80"
+              alt="Indore city skyline" loading="lazy" />
+            <div class="place-overlay">
+              <h3>Indore</h3>
+              <p>Airport & Business Trips</p>
+            </div>
+          </article>
+          <article class="place-card">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80"
+              alt="Nagpur highway and city" loading="lazy" />
+            <div class="place-overlay">
+              <h3>Nagpur</h3>
+              <p>Airport Drop • Direct Route</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA Banner -->
+    <section id="contact" class="section cta-section">
+      <div class="container cta-box">
+        <div>
+          <h2>Need a Car Right Now?</h2>
+          <p>Reach out to us for instant booking confirmation, fare details, and custom tour packages.</p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-primary" data-open-booking>Book Online</button>
+          <a href="mailto:betultravels@example.com" class="btn btn-outline-light">
+            <svg class="icon">
+              <use href="#icon-mail"></use>
+            </svg> Email Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (All existing sections & social links preserved) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="icon">
+            <use href="#icon-car"></use>
+          </svg>
+          <strong>Betul Travels</strong>
+        </div>
+        <p class="footer-text">
+          Safe, comfortable, and affordable local taxi, outstation cab, tour package, and corporate travel services from
+          Betul.
+        </p>
+        <div class="social-links" aria-label="Social Media">
+          <a href="https://www.instagram.com/betultravels_/" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">
+            <svg class="icon">
+              <use href="#icon-instagram"></use>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Page">
+            <svg class="icon">
+              <use href="#icon-facebook"></use>
+            </svg>
+          </a>
+          <a href="mailto:betultravels@example.com" aria-label="Email Us">
+            <svg class="icon">
+              <use href="#icon-mail"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#fleet">Our Cars</a></li>
+          <li><a href="#places">Places of Travel</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Connect With Us</h4>
+        <ul class="footer-links">
+          <li>
+            <a href="https://www.instagram.com/betultravels_/" target="_blank" rel="noopener noreferrer">
+              Instagram: @betultravels_
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+              Facebook Page
+            </a>
+          </li>
+          <li>
+            <a href="mailto:betultravels@example.com">
+              Email Us
+            </a>
+          </li>
+          <li>
+            <a href="tel:+919999999999">
+              Call: +91 99999 99999
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Location</h4>
+        <p class="footer-text">
+          <svg class="icon inline-icon">
+            <use href="#icon-map-pin"></use>
+          </svg>
+          Betul, Madhya Pradesh, India
+        </p>
+        <p class="footer-text">Open 24 Hours • 7 Days a Week</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear">2026</span> Betul Travels. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Native Dialog Booking Modal -->
+  <dialog id="bookingDialog" class="booking-dialog" aria-labelledby="bookingTitle">
+    <form id="bookingForm" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h2 id="bookingTitle">Book Your Ride</h2>
+        <button type="button" class="icon-btn" id="closeDialog" aria-label="Close booking form">
+          <svg class="icon">
+            <use href="#icon-x"></use>
+          </svg>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" name="name" placeholder="Enter your name" required />
+          <small class="error-msg" id="err-name"></small>
+        </div>
+
+        <div class="field">
+          <label for="custPhone">Mobile Number *</label>
+          <input type="tel" id="custPhone" name="phone" placeholder="10-digit mobile number" inputmode="numeric"
+            required />
+          <small class="error-msg" id="err-phone"></small>
+        </div>
+
+        <div class="field">
+          <label for="serviceType">Service Type *</label>
+          <select id="serviceType" name="service" required>
+            <option value="Local Taxi">Local Taxi</option>
+            <option value="Outstation">Outstation</option>
+            <option value="Tour Package">Tour Package</option>
+            <option value="Corporate">Corporate</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="vehicleType">Select Vehicle *</label>
+          <select id="vehicleType" name="vehicle" required>
+            <option value="Ertiga">Ertiga</option>
+            <option value="Dzire">Dzire</option>
+            <option value="New Model Dzire">New Model Dzire</option>
+            <option value="XUV700">XUV700</option>
+            <option value="Bolero">Bolero</option>
+            <option value="Traveller Mini Bus">Traveller Mini Bus</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pickupLocation">Pickup Location *</label>
+          <input type="text" id="pickupLocation" name="pickup" placeholder="e.g., Betul Railway Station" required />
+          <small class="error-msg" id="err-pickup"></small>
+        </div>
+
+        <div class="field">
+          <label for="dropLocation">Drop Location / Destination *</label>
+          <input type="text" id="dropLocation" name="drop" placeholder="e.g., Pachmarhi / Bhopal" required />
+          <small class="error-msg" id="err-drop"></small>
+        </div>
+
+        <div class="field">
+          <label for="pickupDate">Pickup Date *</label>
+          <input type="date" id="pickupDate" name="date" required />
+          <small class="error-msg" id="err-date"></small>
+        </div>
+
+        <div class="field">
+          <label for="pickupTime">Pickup Time *</label>
+          <input type="time" id="pickupTime" name="time" required />
+          <small class="error-msg" id="err-time"></small>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="cancelBooking">Cancel</button>
+        <button type="submit" class="btn btn-primary">Send Booking on WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
