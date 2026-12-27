@@ -95,18 +95,18 @@ function openBooking(service, vehicle) {
 }
 
 
-/* ALL BOOKING BUTTONS */
+/* ALL BOOKING BUTTONS - INCLUDING DYNAMIC VEHICLES */
 
-document.querySelectorAll("[data-book]").forEach(button => {
+document.addEventListener("click", event => {
 
-  button.addEventListener("click", () => {
+  const button = event.target.closest("[data-book]");
 
-    openBooking(
-      button.dataset.book,
-      button.dataset.vehicle
-    );
+  if (!button) return;
 
-  });
+  openBooking(
+    button.dataset.book,
+    button.dataset.vehicle
+  );
 
 });
 
@@ -332,3 +332,114 @@ document.querySelectorAll("img").forEach(img => {
   );
 
 });
+
+
+/* LOAD ACTIVE VEHICLES FROM DATABASE */
+
+async function loadPublicVehicles() {
+
+  const fleetGrid = $("#fleetGrid");
+  const vehicleSelect = form.elements.vehicle;
+
+  if (!fleetGrid) return;
+
+  try {
+
+    const response = await fetch("/api/public/vehicles");
+
+    if (!response.ok) {
+      throw new Error("Vehicles could not be loaded");
+    }
+
+    const result = await response.json();
+
+    const vehicles = Array.isArray(result)
+      ? result
+      : (result.vehicles || result.data || []);
+
+    fleetGrid.replaceChildren();
+
+    if (vehicles.length === 0) {
+      fleetGrid.textContent = "अभी कोई गाड़ी उपलब्ध नहीं है।";
+      return;
+    }
+
+    // Update booking form vehicle options
+    vehicleSelect.replaceChildren();
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "Any suitable vehicle";
+    defaultOption.textContent = "कोई सही गाड़ी";
+
+    vehicleSelect.appendChild(defaultOption);
+
+    vehicles.forEach(vehicle => {
+
+      const name = vehicle.name;
+      const category = vehicle.category || "Vehicle";
+      const seats = vehicle.seating_capacity || vehicle.seats || "";
+      const description = vehicle.description || "";
+      const imagePath = vehicle.image || vehicle.image_url || "";
+
+      // Add vehicle to booking dropdown
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+
+      vehicleSelect.appendChild(option);
+
+      // Create vehicle card
+      const card = document.createElement("article");
+      card.className = "fleet-card";
+
+      const photo = document.createElement("div");
+      photo.className = "fleet-photo";
+
+      const img = document.createElement("img");
+      img.src = imagePath;
+      img.alt = name;
+
+      img.addEventListener("error", () => {
+        img.style.visibility = "hidden";
+        photo.classList.add("image-unavailable");
+      }, { once: true });
+
+      const categoryLabel = document.createElement("span");
+      categoryLabel.textContent = category;
+
+      photo.append(img, categoryLabel);
+
+      const info = document.createElement("div");
+      info.className = "fleet-info";
+
+      const heading = document.createElement("h3");
+      heading.textContent = name;
+
+      const details = document.createElement("p");
+      details.textContent = description +
+        (seats ? ` | ${seats} Seater` : "");
+
+      const bookButton = document.createElement("button");
+      bookButton.dataset.vehicle = name;
+      bookButton.dataset.book = "Outstation";
+      bookButton.textContent = "किराया पूछें ↗";
+
+      info.append(heading, details, bookButton);
+      card.append(photo, info);
+
+      fleetGrid.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error("Vehicle loading error:", error);
+
+    fleetGrid.textContent =
+      "गाड़ियों की जानकारी लोड नहीं हो पाई। कृपया बाद में कोशिश करें।";
+
+  }
+
+}
+
+loadPublicVehicles();

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Betul Travels</title>
+
+    <style>
+        :root {
+            --green: #173c32;
+            --green-dark: #102c25;
+            --lime: #c5d88a;
+            --paper: #fbfaf5;
+            --cream: #f1efe5;
+            --ink: #1e2923;
+            --muted: #777f75;
+            --line: #e6e7dc;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        header {
+            background: var(--green);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h2 {
+            font-size: 22px;
+        }
+
+        .brand p {
+            color: var(--lime);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 7px;
+            padding: 11px 18px;
+        }
+
+        .logout-btn {
+            background: var(--lime);
+            color: var(--green-dark);
+            font-weight: bold;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+        }
+
+        .form-section,
+        .vehicles-section {
+            background: var(--white);
+            padding: 25px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            background: var(--paper);
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--green);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .add-btn {
+            background: var(--green);
+            color: white;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background: var(--green-dark);
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .vehicle-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .vehicle-card {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--paper);
+        }
+
+        .vehicle-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background: var(--cream);
+        }
+
+        .vehicle-info {
+            padding: 16px;
+        }
+
+        .vehicle-info h3 {
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .vehicle-info p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .active {
+            color: #21864b;
+        }
+
+        .inactive {
+            color: #c0392b;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .status-btn {
+            background: var(--lime);
+            color: var(--green-dark);
+        }
+
+        .delete-btn {
+            background: #f6dada;
+            color: #a52a2a;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            header {
+                padding: 15px 5%;
+            }
+
+            main {
+                width: 92%;
+            }
+
+            .form-section,
+            .vehicles-section {
+                padding: 18px;
+            }
+        }
+
+        /* DASHBOARD OVERVIEW */
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .stat-card h3 {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <h2>BETUL TRAVELS</h2>
+            <p>Admin Dashboard</p>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <main>
+
+        <div class="page-heading">
+            <h1>Vehicle Management</h1>
+            <p>Add and manage your travel vehicles here.</p>
+        </div>
+
+
+        <!-- DASHBOARD OVERVIEW -->
+
+<section class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Vehicles</h3>
+        <h2 id="totalVehicles">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Active Vehicles</h3>
+        <h2 id="activeVehicles">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Inactive Vehicles</h3>
+        <h2 id="inactiveVehicles">0</h2>
+    </div>
+
+</section>
+
+        <!-- ADD VEHICLE FORM -->
+
+        <section class="form-section">
+
+            <h2>Add New Vehicle</h2>
+
+            <form id="vehicleForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Vehicle Name</label>
+                        <input type="text" id="name" placeholder="Example: Toyota Innova" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Category</label>
+                        <input type="text" id="category" placeholder="Example: SUV" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Seating Capacity</label>
+                        <input type="number" id="seating_capacity" min="1" placeholder="Example: 7" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Image URL / Path</label>
+                        <input type="text" id="image_url" placeholder="images/vehicle.jpg" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea id="description" placeholder="Enter vehicle description..." required></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="add-btn">
+                    Add Vehicle
+                </button>
+
+                <p id="formMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ALL VEHICLES -->
+
+        <section class="vehicles-section">
+
+            <h2>All Vehicles</h2>
+
+            <div id="vehicleList" class="vehicle-list">
+                Loading vehicles...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        /* CHECK ADMIN LOGIN */
+
+        async function checkAdminSession() {
+
+            try {
+
+                const response = await fetch("/api/admin/session");
+                const data = await response.json();
+
+                if (!response.ok || !data.authenticated) {
+
+                    window.location.href = "/admin/login";
+                    return false;
+
+                }
+
+                return true;
+
+            } catch (error) {
+
+                window.location.href = "/admin/login";
+                return false;
+
+            }
+
+        }
+
+
+        /* LOAD ALL VEHICLES */
+
+        async function loadVehicles() {
+
+            const vehicleList = document.getElementById("vehicleList");
+
+            try {
+
+                const response = await fetch("/api/vehicles");
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    vehicleList.textContent =
+                        data.message || "Unable to load vehicles.";
+
+                    return;
+
+                }
+
+                const vehicles = data.vehicles || [];
+
+                // UPDATE DASHBOARD COUNTERS
+
+document.getElementById("totalVehicles").textContent =
+    data.total || 0;
+
+document.getElementById("activeVehicles").textContent =
+    data.active || 0;
+
+document.getElementById("inactiveVehicles").textContent =
+    data.inactive || 0;
+
+                if (vehicles.length === 0) {
+
+                    vehicleList.textContent =
+                        "No vehicles added yet.";
+
+                    return;
+
+                }
+
+                vehicleList.innerHTML = "";
+
+                vehicles.forEach(vehicle => {
+
+                    const card = document.createElement("div");
+                    card.className = "vehicle-card";
+
+                    const image = document.createElement("img");
+                    image.src = vehicle.image_url;
+                    image.alt = vehicle.name;
+
+                    image.onerror = function () {
+                        this.style.display = "none";
+                    };
+
+                    const info = document.createElement("div");
+                    info.className = "vehicle-info";
+
+                    const id = document.createElement("p");
+                    id.textContent = "Vehicle ID: " + vehicle.id;
+
+                    const name = document.createElement("h3");
+                    name.textContent = vehicle.name;
+
+                    const category = document.createElement("p");
+                    category.textContent =
+                        "Category: " + vehicle.category;
+
+                    const seats = document.createElement("p");
+                    seats.textContent =
+                        "Seating Capacity: " + vehicle.seating_capacity;
+
+                    const description = document.createElement("p");
+                    description.textContent = vehicle.description;
+
+                    const status = document.createElement("p");
+
+                    status.className =
+                        "status " +
+                        (vehicle.is_active ? "active" : "inactive");
+
+                    status.textContent = vehicle.is_active
+                        ? "Status: Active"
+                        : "Status: Inactive";
+
+                    const actions = document.createElement("div");
+                    actions.className = "actions";
+
+                    const statusButton = document.createElement("button");
+
+                    statusButton.className = "status-btn";
+
+                    statusButton.textContent = vehicle.is_active
+                        ? "Make Inactive"
+                        : "Make Active";
+
+                    statusButton.onclick = () =>
+                        updateStatus(vehicle.id, !vehicle.is_active);
+
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.className = "delete-btn";
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.onclick = () =>
+                        deleteVehicle(vehicle.id);
+
+                    actions.appendChild(statusButton);
+                    actions.appendChild(deleteButton);
+
+                    info.appendChild(id);
+                    info.appendChild(name);
+                    info.appendChild(category);
+                    info.appendChild(seats);
+                    info.appendChild(description);
+                    info.appendChild(status);
+                    info.appendChild(actions);
+
+                    card.appendChild(image);
+                    card.appendChild(info);
+
+                    vehicleList.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                vehicleList.textContent =
+                    "Error loading vehicles.";
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        /* ADD NEW VEHICLE */
+
+        document.getElementById("vehicleForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const message = document.getElementById("formMessage");
+
+                const vehicleData = {
+
+                    name: document.getElementById("name").value.trim(),
+
+                    category: document.getElementById("category").value.trim(),
+
+                    seating_capacity: Number(
+                        document.getElementById("seating_capacity").value
+                    ),
+
+                    description: document.getElementById("description").value.trim(),
+
+                    image_url: document.getElementById("image_url").value.trim()
+
+                };
+
+                try {
+
+                    const response = await fetch("/api/vehicles", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(vehicleData)
+
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+
+                        message.style.color = "red";
+
+                        message.textContent =
+                            data.message || "Unable to add vehicle.";
+
+                        return;
+
+                    }
+
+                    message.style.color = "green";
+
+                    message.textContent =
+                        "Vehicle added successfully!";
+
+                    this.reset();
+
+                    loadVehicles();
+
+                } catch (error) {
+
+                    message.style.color = "red";
+
+                    message.textContent =
+                        "Something went wrong. Please try again.";
+
+                    console.error(error);
+
+                }
+
+            });
+
+
+        /* UPDATE VEHICLE STATUS */
+
+        async function updateStatus(vehicleId, newStatus) {
+
+            try {
+
+                const response = await fetch(
+                    `/api/vehicles/${vehicleId}/status`,
+                    {
+
+                        method: "PATCH",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            is_active: newStatus
+                        })
+
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    alert(data.message || "Unable to update status.");
+                    return;
+
+                }
+
+                loadVehicles();
+
+            } catch (error) {
+
+                alert("Error updating vehicle status.");
+
+            }
+
+        }
+
+
+        /* DELETE VEHICLE */
+
+        async function deleteVehicle(vehicleId) {
+
+            if (!confirm("Are you sure you want to delete this vehicle?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `/api/vehicles/${vehicleId}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    alert(data.message || "Unable to delete vehicle.");
+                    return;
+
+                }
+
+                alert("Vehicle deleted successfully.");
+
+                loadVehicles();
+
+            } catch (error) {
+
+                alert("Error deleting vehicle.");
+
+            }
+
+        }
+
+
+        /* LOGOUT */
+
+        async function logout() {
+
+            try {
+
+                const response = await fetch(
+                    "/api/admin/logout",
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (!response.ok) {
+                    alert("Logout failed. Please try again.");
+                    return;
+                }
+
+                window.location.href = "/admin/login";
+
+            } catch (error) {
+
+                alert("Logout failed. Please try again.");
+
+            }
+
+        }
+
+
+        /* INITIALIZE DASHBOARD */
+
+        async function initializeDashboard() {
+
+            const isLoggedIn = await checkAdminSession();
+
+            if (isLoggedIn) {
+                loadVehicles();
+            }
+
+        }
+
+        initializeDashboard();
+
+    </script>
+
+</body>
+
+</html>
